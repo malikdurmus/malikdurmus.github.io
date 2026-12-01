@@ -49,6 +49,7 @@
   .project h3 { font-size: 20px; font-weight: 700; margin: 0 0 2px; line-height: 1.3; }
   .project .meta { color: var(--muted); font-size: 15.5px; margin: 0 0 10px; }
   .project p { margin: 0 0 10px; }
+  .status { display: inline-block; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; margin-left: 4px; vertical-align: 1px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; padding: 0; list-style: none; }
   .tags li { background: var(--tag-bg); color: var(--muted); font-size: 14px; padding: 2px 9px; border-radius: 4px; }
   .project .actions { display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 600; font-size: 16px; margin: 0; padding: 0; list-style: none; }
@@ -127,6 +128,20 @@
   </header>
 
   <h2>Projects</h2>
+
+  <article class="project">
+    <div>
+      <h3>Orbiter: Satellite Collision Simulator</h3>
+      <p class="meta">Personal project · 2026 <span class="status">In progress</span></p>
+      <p>A 3D view of the roughly 20,000 objects in CelesTrak's public satellite catalog, where you can launch a satellite of your own and check whether it would collide. Every object is propagated on the GPU, every frame. A pool of Web Workers screens the new satellite against the catalog and gives each close approach a probability of collision and a 3D replay.</p>
+      <p>I'm now building the backend myself, end to end: a Java service with Spring Boot, PostgreSQL and Flyway, running on a single Azure VM behind nginx and Cloudflare, tested on GitHub Actions. Next are higher-accuracy propagation with Orekit and a daily list of the closest approaches in orbit.</p>
+      <ul class="tags"><li>three.js / WebGL</li><li>JavaScript</li><li>Java / Spring Boot</li><li>PostgreSQL</li><li>Azure · nginx · Cloudflare</li></ul>
+    </div>
+    <figure>
+      <img src="assets/orbiter-globe.jpg" width="800" height="500" alt="Orbiter showing Earth surrounded by thousands of satellites as coloured points, with one Starlink satellite selected and its orbit and details shown.">
+      <figcaption>About 20,000 tracked objects around Earth, with one Starlink satellite selected.</figcaption>
+    </figure>
+  </article>
 
   <article class="project">
     <div>
@@ -266,10 +281,10 @@ jax.random.normal on line 173</code></pre>
     <dt>Languages</dt><dd>Python, Java, SQL, C++, JavaScript, Bash</dd>
     <dt>Backend &amp; data</dt><dd>FastAPI, Flask, REST APIs, SQLite, PostgreSQL, MySQL</dd>
     <dt>DevOps &amp; tools</dt><dd>Git, GitLab CI, Docker, Linux, Slurm, Google Cloud, Poetry, uv, CMake, LaTeX, Agile, Scrum, Jira</dd>
-    <dt>Spoken</dt><dd>German (native level/Abitur), English (PTE Academic C2), Turkish (native)</dd>
+    <dt>Spoken</dt><dd>German (Abitur), English, Turkish</dd>
   </dl>
 
-  <footer>Updated November 2026</footer>
+  <footer>Updated December 2026</footer>
 </main>
 <script>
   // Respect reduced-motion preferences: keep the demo video paused on its poster frame.
