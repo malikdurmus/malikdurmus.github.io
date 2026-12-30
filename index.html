@@ -49,7 +49,11 @@
   .project h3 { font-size: 20px; font-weight: 700; margin: 0 0 2px; line-height: 1.3; }
   .project .meta { color: var(--muted); font-size: 15.5px; margin: 0 0 10px; }
   .project p { margin: 0 0 10px; }
-  .status { display: inline-block; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; margin-left: 4px; vertical-align: 1px; }
+  .live { display: inline-block; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 9px; margin-left: 4px; vertical-align: 1px; }
+  .live[hidden] { display: none; }
+  .live:hover { border-color: var(--accent); }
+  .live::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 6px; }
+  .live.online { --c: #2f8a4c; } .live.limited { --c: #c98412; } .live.offline { --c: #b83a30; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; padding: 0; list-style: none; }
   .tags li { background: var(--tag-bg); color: var(--muted); font-size: 14px; padding: 2px 9px; border-radius: 4px; }
   .project .actions { display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 600; font-size: 16px; margin: 0; padding: 0; list-style: none; }
@@ -99,7 +103,7 @@
     .skills dt, .skills dd { font-size: 10pt; }
     video { display: none !important; }
     .print-only { display: block !important; }
-    footer { display: none; }
+    footer, .live { display: none; }
   }
   @media (max-width: 680px) {
     .page { padding-top: 40px; }
@@ -123,7 +127,7 @@
       <li><a href="mailto:malikdurmus2@gmail.com">malikdurmus2@gmail.com</a></li>
       <li><a href="https://github.com/malikdurmus">GitHub</a></li>
       <li><a href="https://linkedin.com/in/malik-durmus">LinkedIn</a></li>
-      <li class="print-only"><a href="https://malikdurmus.github.io">malikdurmus.github.io</a></li>
+      <li class="print-only"><a href="https://malikdurmus.live">malikdurmus.live</a></li>
     </ul>
   </header>
 
@@ -131,15 +135,20 @@
 
   <article class="project">
     <div>
-      <h3>Orbiter: Satellite Collision Simulator</h3>
-      <p class="meta">Personal project · 2026 <span class="status">In progress</span></p>
-      <p>A 3D view of the roughly 20,000 objects in CelesTrak's public satellite catalog, where you can launch a satellite of your own and check whether it would collide. Every object is propagated on the GPU, every frame. A pool of Web Workers screens the new satellite against the catalog and gives each close approach a probability of collision and a 3D replay.</p>
-      <p>I'm now building the backend myself, end to end: a Java service with Spring Boot, PostgreSQL and Flyway, running on a single Azure VM behind nginx and Cloudflare, tested on GitHub Actions. Next are higher-accuracy propagation with Orekit and a daily list of the closest approaches in orbit.</p>
-      <ul class="tags"><li>three.js / WebGL</li><li>JavaScript</li><li>Java / Spring Boot</li><li>PostgreSQL</li><li>Azure · nginx · Cloudflare</li></ul>
+      <h3><a href="https://orbiter.malikdurmus.live">Orbiter: Satellite Collision Simulator</a></h3>
+      <p class="meta">Personal project · 2026 <a class="live" id="orbiter-live" href="status/#orbiter" hidden></a></p>
+      <p>The current orbits of about 33,000 tracked objects in 3D, from Space-Track and CelesTrak. You can launch a satellite of your own and check whether it would collide. Each close approach gets a probability of collision and a 3D replay.</p>
+      <p>The backend is a Java service with Spring Boot and PostgreSQL on a single Azure VM behind nginx and Cloudflare, tested and released with GitHub Actions. Every night it compares all tracked objects with each other and lists the most dangerous passes of the next three days. It calculates orbital lifetimes with Orekit and answers questions about any object with a language model and links to its sources (RAG).</p>
+      <ul class="tags"><li>Java / Spring Boot</li><li>PostgreSQL</li><li>Azure · nginx · Cloudflare</li><li>Orekit</li><li>RAG</li><li>JavaScript / three.js</li></ul>
+      <ul class="actions">
+        <li><a href="orbiter/">Project report</a></li>
+        <li><a href="https://orbiter.malikdurmus.live">Open Orbiter</a></li>
+        <li><a href="status/#orbiter">Status</a></li>
+      </ul>
     </div>
     <figure>
-      <img src="assets/orbiter-globe.jpg" width="800" height="500" alt="Orbiter showing Earth surrounded by thousands of satellites as coloured points, with one Starlink satellite selected and its orbit and details shown.">
-      <figcaption>About 20,000 tracked objects around Earth, with one Starlink satellite selected.</figcaption>
+      <img src="assets/orbiter-globe.jpg" width="800" height="500" alt="Orbiter showing Earth over the Atlantic, surrounded by thousands of satellites and pieces of debris as coloured points.">
+      <figcaption>About 33,000 tracked satellites, rocket bodies and pieces of debris around Earth.</figcaption>
     </figure>
   </article>
 
@@ -279,8 +288,8 @@ jax.random.normal on line 173</code></pre>
     <dt>ML frameworks</dt><dd>PyTorch, JAX / Flax / Optax, NumPy, pandas, Matplotlib, Hugging Face Datasets, TensorFlow (basic)</dd>
     <dt>Simulation &amp; RL tools</dt><dd>Gymnasium, MuJoCo, JaxMARL, XLand-MiniGrid, Weights &amp; Biases</dd>
     <dt>Languages</dt><dd>Python, Java, SQL, C++, JavaScript, Bash</dd>
-    <dt>Backend &amp; data</dt><dd>FastAPI, Flask, REST APIs, SQLite, PostgreSQL, MySQL</dd>
-    <dt>DevOps &amp; tools</dt><dd>Git, GitLab CI, Docker, Linux, Slurm, Google Cloud, Poetry, uv, CMake, LaTeX, Agile, Scrum, Jira</dd>
+    <dt>Backend &amp; data</dt><dd>Spring Boot, FastAPI, Flask, REST APIs, PostgreSQL, MySQL, SQLite</dd>
+    <dt>DevOps &amp; tools</dt><dd>Git, GitLab CI, Docker, Linux, nginx, Azure, Google Cloud, Slurm, Poetry, uv, CMake, LaTeX, Agile, Scrum, Jira</dd>
     <dt>Spoken</dt><dd>German (Abitur), English, Turkish</dd>
   </dl>
 
@@ -291,6 +300,15 @@ jax.random.normal on line 173</code></pre>
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
   }
+</script>
+<script type="module">
+  // Shows whether Orbiter answers right now. Without an answer from this script there is simply no label.
+  import { askOrbiter } from './assets/orbiter-status.js';
+  const { state } = await askOrbiter();
+  const label = document.getElementById('orbiter-live');
+  label.classList.add(state);
+  label.textContent = { online: 'Online', limited: 'Limited', offline: 'Offline' }[state];
+  label.hidden = false;
 </script>
 </body>
 </html>

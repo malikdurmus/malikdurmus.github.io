@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status · Yusuf Malik Durmus</title>
+<meta name="description" content="Whether the online projects of Yusuf Malik Durmus are running right now, and their uptime.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+  :root {
+    --bg: #f7f8f7;
+    --ink: #1b1f24;
+    --muted: #5a636e;
+    --line: #e0e4e8;
+    --accent: #1f5f8b;
+    --none: #d3d9df;
+    --good: #2f8a4c;
+    --warn: #c98412;
+    --bad: #b83a30;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131619; --ink: #e6e9ed; --muted: #9ba5b0; --line: #2b3139; --accent: #84b6dd;
+      --none: #343c46; --good: #5fb27a; --warn: #e0a63f; --bad: #e8776c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17.5px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+  a { color: var(--accent); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  [hidden] { display: none !important; }
+  .page { max-width: 800px; margin: 0 auto; padding: 48px 24px 56px; }
+  .back { display: inline-block; font-weight: 600; font-size: 16px; margin-bottom: 28px; }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: 38px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: 24px; margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h2 a { font-family: var(--sans); font-size: 16px; }
+  h3 { font-size: 18.5px; font-weight: 700; margin: 28px 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h3 span { font-weight: 400; font-size: 16px; color: var(--muted); }
+  p { margin: 0 0 12px; max-width: 70ch; }
+  .muted { color: var(--muted); }
+  .note { color: var(--muted); font-size: 15px; margin-top: 10px; }
+
+  .dot { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--none)); }
+  .good { --c: var(--good); } .warn { --c: var(--warn); } .bad { --c: var(--bad); }
+  .headline { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; margin-bottom: 2px; }
+  .headline .dot { width: 13px; height: 13px; }
+
+  .bars { display: flex; gap: 2px; height: 34px; }
+  .bars i { flex: 1 1 0; background: var(--c, var(--none)); border-radius: 2px; }
+  .bars i:hover { outline: 1px solid var(--ink); outline-offset: 1px; }
+  .axis { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th { font-weight: 600; color: var(--muted); }
+  th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th + th, td + td { padding-left: 16px; }
+  td small { display: block; font-size: 14px; color: var(--muted); }
+  .state { white-space: nowrap; } .state .dot { margin-right: 7px; }
+  .time { text-align: right; white-space: nowrap; }
+
+  footer { margin-top: 56px; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 680px) {
+    .page { padding-top: 32px; }
+    h1 { font-size: 32px; }
+    .bars { gap: 1px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../">← Yusuf Malik Durmus</a>
+  <header>
+    <h1>Status</h1>
+    <p class="muted">Is it running right now? Your browser asks the project directly and repeats that every minute.</p>
+  </header>
+
+  <!-- One section per project that runs on a server. -->
+  <section id="orbiter">
+    <h2>Orbiter <a href="https://orbiter.malikdurmus.live">Open Orbiter</a></h2>
+    <p class="headline"><span class="dot" id="dot"></span><span id="headline" role="status">Asking the server…</span></p>
+    <p class="muted" id="summary"></p>
+    <noscript><p>This page needs JavaScript to ask the server.</p></noscript>
+
+    <div id="uptime" hidden>
+      <h3>Uptime <span id="uptime-share"></span></h3>
+      <div class="bars" id="uptime-bars" role="img"></div>
+      <div class="axis"><span>90 days ago</span><span id="uptime-day"></span><span>Today</span></div>
+      <p class="note">The app writes a sign of life to its database every minute, and a gap of more than three minutes counts as an outage. Problems between you and the server are not part of this history. Days are in UTC.</p>
+    </div>
+
+    <div id="parts-section" hidden>
+      <h3>Parts</h3>
+      <table><thead><tr><th>Part</th><th>State</th><th class="time">Last success</th></tr></thead><tbody id="parts"></tbody></table>
+    </div>
+  </section>
+
+  <footer>This page is hosted separately from the projects, so it stays reachable when one of them is not. · <a href="../">Back to all projects</a></footer>
+</main>
+<script type="module" src="status.js"></script>
+</body>
+</html>
