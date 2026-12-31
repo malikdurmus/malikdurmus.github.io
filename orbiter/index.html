@@ -53,8 +53,8 @@
   th { font-weight: 600; color: var(--muted); }
 
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  figure { margin: 24px 0 8px; }
-  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+  figure { margin: 24px 0 8px; scroll-margin-top: 24px; }
+  figure img, figure video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
   figcaption, .caption { color: var(--muted); font-size: 14.5px; margin-top: 6px; }
   .facts { margin: 0; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 20px; }
   .facts dt { color: var(--muted); }
@@ -75,7 +75,7 @@
     .page { max-width: none; padding: 0; }
     .back { display: none; }
     h2 { font-size: 14pt; margin: 16px 0 6px; break-after: avoid; }
-    footer { display: none; }
+    footer, #film { display: none; }
   }
 </style>
 </head>
@@ -94,6 +94,10 @@
     </ul>
     <ul class="tags"><li>Java / Spring Boot</li><li>PostgreSQL</li><li>Orekit</li><li>Azure · nginx · Cloudflare</li><li>JavaScript / three.js</li></ul>
   </header>
+
+  <figure id="film">
+    <video src="../assets/orbiter-film.mp4" poster="../assets/orbiter-film.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Film about Orbiter, 20 seconds, with music and without speech."></video>
+  </figure>
 
   <h2>The idea</h2>
   <p>I wanted to put my own satellite into orbit and find out whether it would hit something.</p>
